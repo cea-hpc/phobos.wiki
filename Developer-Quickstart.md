@@ -55,12 +55,6 @@ By default, Phobos tests expect to have a PostgreSQL database configured with a 
 $ sudo -u postgres ./scripts/phobos_db_local setup_db -p phobos
 ```
 
-And run the test suite:
-
-```bash
-$ make check
-```
-
 > **Note :**
 > For production use or manual experimentation, the database name, user and password can be set to arbitrary values (either manually or via `phobos_db_local`, see `./scripts/phobos_db_local setup_db -h`). In this case, you can export the following environment variable:
 > ```bash
@@ -68,5 +62,30 @@ $ make check
 > ```
 > However, tests as they are written necessitate the hardcoded credentials.
 
+## Runing the test suite
+
+```bash
+$ make check
+```
+
+## Setting up a Virtual Tape Library (VTL)
+
+To test all the tape, LTFS and SCSI related code, Phobos needs to have access to a tape library. By default, it will look for the `/dev/changer` device to gain access to a tape library (can be changed in configuration).
+
+Having a real tape library to test Phobos is not very handy, this is why we tend to use a VTL (Virtual Tape Library), emulating a real tape library. As Phobos uses LTFS, the VTL needs to support physical partitioning of tapes, this is why we use Quadstorvtl instead of the opensource `mhvtl`.
+
+The project was tested with QuadstorVTL 3.0.28, the RPM can be downloaded here https://www.quadstor.com/vtl-extended-edition-downloads.html.
+
+Once QuadstorVTL is installed, setting it up with the appropriate drives and tapes for the Phobos test suite can be performed with the [ci/setup_quadstor.sh](https://github.com/cea-hpc/phobos/blob/master/ci/setup_quadstor.sh).
+
+The test suite is then ran as usual, but this time all tape related tests (`test_scsi.sh`, and a subpart of `test_store_retry.sh` and `acceptance.sh`) will be executed:
+
+```bash
+$ make check
+```
+
+TODO: quadstor reconfiguration.
+
 ## CI scripts
-TODO
+
+Most of the setup described in this page is summed up by the [ci/run-ci.sh](https://github.com/cea-hpc/phobos/blob/master/ci/run-ci.sh) script.
