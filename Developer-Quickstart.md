@@ -62,7 +62,7 @@ chmod a+rx ./scripts/phobos_db{,_local}
 ``` 
 
 > **Note :**
-> For production use or manual experimentation, the database name, user and password can be set to arbitrary values (either manually or via `phobos_db_local`, see `./scripts/phobos_db_local setup_db -h`). In this case, you can export the following environment variable:
+> For production use, manual experimentation or the integration test script `acceptance.sh`, the database name, user and password can be set to arbitrary values (either manually or via `phobos_db_local`, see `./scripts/phobos_db_local setup_db -h`). In this case, you can export the following environment variable:
 > ```bash
 > $ export PHOBOS_DSS_connect_string="dbname='<your db name>' user='<your user>' password='<your password>' > host=<postgresql instance hostname>"
 > ```
