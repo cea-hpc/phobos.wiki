@@ -1,7 +1,0 @@
-# Compiling
-
-TODO
-
-# Testing
-
-TODO
