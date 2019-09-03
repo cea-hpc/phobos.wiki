@@ -82,9 +82,9 @@ Having a real tape library to test Phobos is not very handy, this is why we tend
 
 The project was tested with QuadstorVTL 3.0.36, the RPM can be downloaded here https://www.quadstor.com/vtl-extended-edition-downloads.html.
 
-Once QuadstorVTL is installed, setting it up with the appropriate drives and tapes for the Phobos test suite can be performed with the [ci/setup_quadstor.sh](https://github.com/cea-hpc/phobos/blob/master/ci/setup_quadstor.sh).
+Once QuadstorVTL is installed, [ci/setup_quadstor.sh](https://github.com/cea-hpc/phobos/blob/master/ci/setup_quadstor.sh) should be used to set up the appropriate drives and tapes for the Phobos test suite.
 
-The test suite is then ran as usual, but this time all tape related tests (`test_scsi.sh`, and a subpart of `test_store_retry.sh` and `acceptance.sh`) will be executed:
+The test suite is then run as usual, but this time all tape related tests (`test_scsi.sh`, and a subpart of `test_store_retry.sh` and `acceptance.sh`) will be executed:
 
 ```bash
 $ make check
