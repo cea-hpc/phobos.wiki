@@ -21,6 +21,29 @@ Build dependencies:
 - `libattr-devel`
 - `sg3_utils-devel`
 
+Runtime (and test) dependencies:
+
+- `postgresql94-server` (from EPEL or any version compatible with Postgres 9.4)
+- `postgresql94-contrib`
+- `glib2 >= 2.28`
+- `jansson`
+- `libini_config`
+- `openssl`
+- `libattr`
+- `python`
+- `python-argparse`
+- `python-yaml`
+- `clustershell`
+- `python-psycopg2`  
+
+## Compilation
+
+```bash
+$ ./autogen.sh
+$ ./configure.sh
+$ make
+```
+
 # Testing
 
 TODO
