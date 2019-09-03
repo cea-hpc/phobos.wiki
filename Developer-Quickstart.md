@@ -80,7 +80,7 @@ To test all the tape, LTFS and SCSI related code, Phobos needs to have access to
 
 Having a real tape library to test Phobos is not very handy, this is why we tend to use a VTL (Virtual Tape Library), emulating a real tape library. As Phobos uses LTFS, the VTL needs to support physical partitioning of tapes, this is why we use Quadstorvtl instead of the opensource `mhvtl`.
 
-The project was tested with QuadstorVTL 3.0.28, the RPM can be downloaded here https://www.quadstor.com/vtl-extended-edition-downloads.html.
+The project was tested with QuadstorVTL 3.0.36, the RPM can be downloaded here https://www.quadstor.com/vtl-extended-edition-downloads.html.
 
 Once QuadstorVTL is installed, setting it up with the appropriate drives and tapes for the Phobos test suite can be performed with the [ci/setup_quadstor.sh](https://github.com/cea-hpc/phobos/blob/master/ci/setup_quadstor.sh).
 
