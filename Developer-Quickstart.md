@@ -62,7 +62,7 @@ $ sudo -u postgres ./scripts/phobos_db_local setup_db -p phobos
 > ```
 > However, tests as they are written necessitate the hardcoded credentials.
 
-## Runing the test suite
+## Running the test suite
 
 ```bash
 $ make check
