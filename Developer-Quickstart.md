@@ -55,6 +55,12 @@ By default, Phobos tests expect to have a PostgreSQL database configured with a 
 $ sudo -u postgres ./scripts/phobos_db_local setup_db -p phobos
 ```
 
+Depending on your umask, you may have to make some files readable and executable for the `postgres` user first:
+
+```bash
+chmod a+rx ./scripts/phobos_db{,_local}
+``` 
+
 > **Note :**
 > For production use or manual experimentation, the database name, user and password can be set to arbitrary values (either manually or via `phobos_db_local`, see `./scripts/phobos_db_local setup_db -h`). In this case, you can export the following environment variable:
 > ```bash
