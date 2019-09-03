@@ -66,7 +66,7 @@ chmod a+rx ./scripts/phobos_db{,_local}
 > ```bash
 > $ export PHOBOS_DSS_connect_string="dbname='<your db name>' user='<your user>' password='<your password>' > host=<postgresql instance hostname>"
 > ```
-> However, tests as they are written necessitate the hardcoded credentials.
+> However, tests as they are written necessitate the hardcoded credentials (except for `acceptance.sh`).
 
 ## Running the test suite
 
