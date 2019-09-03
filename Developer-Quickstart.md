@@ -84,8 +84,6 @@ The test suite is then ran as usual, but this time all tape related tests (`test
 $ make check
 ```
 
-TODO: quadstor reconfiguration.
-
 ## CI scripts
 
 Most of the setup described in this page is summed up by the [ci/run-ci.sh](https://github.com/cea-hpc/phobos/blob/master/ci/run-ci.sh) script.
