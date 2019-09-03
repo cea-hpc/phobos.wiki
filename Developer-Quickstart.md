@@ -84,7 +84,7 @@ The project was tested with QuadstorVTL 3.0.36, the RPM can be downloaded here h
 
 Once QuadstorVTL is installed, [ci/setup_quadstor.sh](https://github.com/cea-hpc/phobos/blob/master/ci/setup_quadstor.sh) should be used to set up the appropriate drives and tapes for the Phobos test suite.
 
-The test suite can then be run as root (for `/dev/changer` access), and this time all tape related tests (`test_scsi.sh`, and a subpart of `test_store_retry.sh` and `acceptance.sh`) will be executed:
+The test suite can then be run as `root` (for `/dev/changer` access), and this time all tape related tests (`test_scsi.sh`, and a subpart of `test_store_retry.sh` and `acceptance.sh`) will be executed:
 
 ```bash
 $ sudo make check
