@@ -41,7 +41,7 @@ Runtime (and test) dependencies:
 
 ```bash
 $ ./autogen.sh
-$ ./configure.sh
+$ ./configure
 $ make
 ```
 
