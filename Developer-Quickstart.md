@@ -30,6 +30,7 @@ Runtime (and test) dependencies:
 - `jansson`
 - `libini_config`
 - `openssl`
+- `attr`
 - `libattr`
 - `python`
 - `python-argparse`
