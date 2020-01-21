@@ -20,7 +20,7 @@ Build dependencies:
 - `openssl-devel`
 - `libattr-devel`
 - `sg3_utils-devel`
-- protobuf-c-devel
+- `protobuf-c-devel`
 
 Runtime (and test) dependencies:
 
@@ -38,8 +38,8 @@ Runtime (and test) dependencies:
 - `python-yaml`
 - `clustershell`
 - `python-psycopg2`
-- protobuf
-- protobuf-c
+- `protobuf`
+- `protobuf-c`
 
 ## Compilation
 
