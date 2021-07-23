@@ -1,6 +1,6 @@
 # Using Phobos
 
-The basic installation process and usage is described by [README.md](https://github.com/cea-hpc/phobos/blob/master/doc/README.md).
+The basic installation process and usage is described by [README.md](https://github.com/cea-hpc/phobos/blob/master/README.md).
 
 # Compiling
 
