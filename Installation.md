@@ -27,7 +27,7 @@ yum install phobos-*
 ## Other platforms
 
 For other platforms, you will have to compile the sources.
-To know how, check the [[Developer Quickstart]] to know the dependencies to retrieve and commands to execute.
+To do this, check the [[Developer Quickstart]] to know the dependencies to retrieve and commands to execute.
 
 However, Phobos has only been tested and used for the CentOS 7 and 8 distributions, so you may have to modify the configuration and packages.
 
