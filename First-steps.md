@@ -1,14 +1,43 @@
 # Launching phobosd
 
 To use Phobos, a daemon called `phobosd` needs to be launched. 
-It mainly manages the drive/media allocation and sets up resources to read or write your data.
+It mainly manages the device/media allocation and sets up resources to read or write your data.
 
 To launch/stop the daemon:
 ```
 systemctl start/stop phobosd
 ```
 
-# Scanning libraries
+# Writing on POSIX directories
+
+## Device and media management
+
+In Phobos, the management of directories is simple: a directory is both a device and a medium.
+Therefore, to start writing data to Phobos, you only have to add a directory by using the `phobos dir add` command.
+For it, you must provide the path to the directory.
+
+For instance, to add the directory located at `/tmp/test`, use:
+```
+phobos dir add /tmp/test
+```
+
+By default, devices and media are added in a locked state, so they are not immediately usable in production.
+To enable using a directory in production when adding it, use the '--unlock' option of `phobos dir add`:
+```
+phobos dir add --unlock /tmp/test
+```
+
+Also, since your directory is considered both a device and a medium, you must format it (even though it does no mean anything for POSIX directories), by using the `phobos dir format` command:
+```
+phobos dir format /tmp/test
+```
+
+After this command, the directory is ready to be used and store data !
+If you want to start writing data immediately, jump to the [Data management](#Data management) section.
+
+# Writing on tapes
+
+## Scanning libraries
 
 To know the state of the library available on your system, you can use the `phobos lib scan` command to scan it. 
 For instance, the following will give the contents of the `/dev/changer` library:
@@ -16,15 +45,14 @@ For instance, the following will give the contents of the `/dev/changer` library
 phobos lib scan /dev/changer
 ```
 
-# Device and media management
-## Adding drives
+## Device and media management
+### Adding drives
 
 To add a drive to Phobos, use the `phobos drive add` command.
 For this command, you must provide the path to the drive in the `/dev` directory.
 You can retrieve it by using, for instance, the `lsscsi` command ([lsscsi](https://linux.die.net/man/8/lsscsi)).
 
 For instance, to add the drive located at `/dev/mapper/LTO6-012345`, use:
-After you have a drive path, use:
 ```
 phobos drive add /dev/mapper/LTO6-012345
 ```
@@ -37,7 +65,7 @@ To enable using a drive in production when adding it, use the '--unlock' option 
 phobos drive add --unlock /dev/mapper/LTO6-012345
 ```
 
-## Adding media
+### Adding tapes
 
 To add tapes to Phobos, use the `phobos tape add` command.
 For this command, you must provide the name of the tape, which you can retrieve by using `phobos lib scan` as explained above.
@@ -58,7 +86,7 @@ You can optionally unlock the tape when the operation is done (if it hasn't been
 phobos tape format --unlock 073200L6
 ```
 
-## Listing resources
+### Listing resources
 
 Once you have added a drive and a tape, you can list these resources by using their `list` command:
 ```
