@@ -33,7 +33,7 @@ phobos dir format /tmp/test
 ```
 
 After this command, the directory is ready to be used and store data !
-If you want to start writing data immediately, jump to the [Data management](#Data management) section.
+If you want to start writing data immediately, jump to the [Data management](#Data-management) section.
 
 # Writing on tapes
 
