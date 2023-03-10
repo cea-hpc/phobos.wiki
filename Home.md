@@ -15,14 +15,14 @@ Phobos is distributed under the GNU LGP Licence.
 - Fault-tolerance mechanisms
 
 ## Resources
- - How to [install](Installation) Phobos and setup the related tools,
- - Get started with Phobos using [simple examples](First-steps),
- - Understand the Phobos' [configuration](Configure-Phobos),
- - Check the [user-oriented commands](User commands) and the [admin commands](Admin commands),
- - For a more [advanced usage](Advanced usage) of Phobos, including commands, concepts or configuration,
- - If you have questions and need answers, check the [[Q&A]],
- - To get familiarized with Phobos and exercise yourself, check the [[Examples and exercises]],
- - If you are a developer and want to start contributing to Phobos, see the [[Developer Quickstart]],
+ - How to [install](Installation) Phobos and setup the related tools
+ - Get started with Phobos using [simple examples](First-steps)
+ - Understand the Phobos' [configuration](Configure-Phobos)
+ - Check the [user-oriented commands](User-commands) and the [admin commands](Admin-commands)
+ - For a more [advanced usage](Advanced-usage) of Phobos, including commands, concepts or configuration
+ - If you have questions and need answers, check the [[Q&A]]
+ - To get familiarized with Phobos and exercise yourself, check the [[Examples-and-exercises]]
+ - If you are a developer and want to start contributing to Phobos, see the [[Developer Quickstart]]
  - Finally, check the [[Roadmap]] section for information about our next development plans, but also, if you want to understand some of our design choices and plans, check the [`doc`](https://github.com/cea-hpc/phobos/tree/master/doc) directory in the source tree, which contains various documentation on the configuration format and design.
 
 ## Contact
