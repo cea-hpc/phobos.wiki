@@ -18,10 +18,10 @@ To install Phobos and its requirements, there are two ways, depending on the pla
 
 ## CentOS 8
 
-Using the Ocean repository mentioned above ([https://ocean.eupex.eu/](https://ocean.eupex.eu/)), you can download the Phobos RPM, then your package manager of choice. For instance, with `yum`:
-
+Using the Ocean repository mentioned above ([https://ocean.eupex.eu/](https://ocean.eupex.eu/)), you can download the Phobos RPM, then your package manager of choice.
+For instance, with `yum`:
 ```
-yum install phobos-*
+yum localinstall phobos-*
 ```
 
 ## Other platforms
