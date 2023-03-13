@@ -72,7 +72,7 @@ cmd_umount     = /usr/sbin/pho_ldm_helper umount_ltfs "%s" "%s"
 cmd_format     = /usr/sbin/pho_ldm_helper format_ltfs "%s" "%s"
 ```
 
-In these commands, you can see the 
+In these commands, you can see the internal wraper (`pho_ldm_helper`), the operation to execute (mount, unmount and format), and the arguments for the operation (the two `"%s"`).
 
 ## Store information
 
