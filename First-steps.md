@@ -132,4 +132,4 @@ When the command is done, your new file `/tmp/get_example` will be an exact repl
 
 And voilà !
 Just like this, you have added a drive and tape to your Phobos system, written your data to a tape, and retrieved it from Phobos !
-To get more insights about what Phobos allows you to do, check the [[User commands]], [[Admin commands]] and [[Advanced usage]] pages.
+To get more insights about what Phobos allows you to do, check the [[Store commands]], [[Admin commands]] and [[Advanced usage]] pages.
