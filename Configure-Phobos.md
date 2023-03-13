@@ -111,7 +111,7 @@ supported_list = LTO5,LTO6,LTO8,T10KB
 
 ### Compatibility rules
 
-Finally, you can define the compatibility rules between tapes and drives in the sections `tape_type "\<tape_model\>"', with the key `drive_rw` and the corresponding to the drive models specified as sections above.
+Finally, you can define the compatibility rules between tapes and drives in the sections `tape_type "<tape_model>"', with the key `drive_rw` and the corresponding to the drive models specified as sections above.
 For instance, here are the compatibility rules for the `LTO6` tapes:
 ```
 [tape_type "LTO6"]
