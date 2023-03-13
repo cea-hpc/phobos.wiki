@@ -72,6 +72,8 @@ cmd_umount     = /usr/sbin/pho_ldm_helper umount_ltfs "%s" "%s"
 cmd_format     = /usr/sbin/pho_ldm_helper format_ltfs "%s" "%s"
 ```
 
+In these commands, you can see the 
+
 ## Store information
 
 The `store` section specifies parameters pertaining to object management.
@@ -118,7 +120,7 @@ drive_rw = LTO6_drive,LTO7_drive
 
 # Alternative configuration specification
 
-While you can modify the configuration file and restart the daemon, you can also specified each of these parameters by using environment variables. The variables should be of the form `PHOBOS_<section in capital>_<parameter key> = <parameter value>".
+While you can modify the configuration file and restart the daemon, you can also specified each of these parameters by using environment variables. The variables should be of the form `PHOBOS_\<section in capital\>_<parameter key> = <parameter value>".
 
 For instance, you can export the following variables:
 ```
