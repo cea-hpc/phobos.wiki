@@ -5,7 +5,7 @@ Phobos, standing for Parallel Heterogeneous OBject Store, is a tool designed to 
 
 Phobos is designed to allow the easy integration of new modules for layouts such as mirroring and erasure coding or I/O adapters.
 
-Phobos is distributed under the GNU LGP Licence.
+Phobos is distributed under the GNU LGPL Licence.
 
 ## Main features
 - Object storage using CRUD-like operations
