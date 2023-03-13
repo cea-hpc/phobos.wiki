@@ -70,3 +70,5 @@ sudo -u postgres phobos_db setup_db -s -d "<other database name>"
 ```
 
 When all of this is done, you are ready to use Phobos !
+
+# Database setup (on RHEL8/CentOS8) -> TODO
