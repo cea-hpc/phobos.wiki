@@ -8,9 +8,11 @@ To launch/stop the daemon:
 systemctl start/stop phobosd
 ```
 
-# Writing on POSIX directories
+# Drive and media management
 
-## Device and media management
+To write data, Phobos can use different types of resources (called `families`), which are currently POSIX directories, drives and tapes, and RADOS pools. Writing data to all of them is explained below.
+
+## Writing on POSIX directories
 
 In Phobos, the management of directories is simple: a directory is both a device and a medium.
 Therefore, to start writing data to Phobos, you only have to add a directory by using the `phobos dir add` command.
@@ -35,9 +37,9 @@ phobos dir format /tmp/test
 After this command, the directory is ready to be used and store data !
 If you want to start writing data immediately, jump to the [Data management](#Data-management) section.
 
-# Writing on tapes
+## Writing on tapes
 
-## Scanning libraries
+### Scanning libraries
 
 To know the state of the library available on your system, you can use the `phobos lib scan` command to scan it. 
 For instance, the following will give the contents of the `/dev/changer` library:
@@ -45,7 +47,6 @@ For instance, the following will give the contents of the `/dev/changer` library
 phobos lib scan /dev/changer
 ```
 
-## Device and media management
 ### Adding drives
 
 To add a drive to Phobos, use the `phobos drive add` command.
@@ -86,9 +87,10 @@ You can optionally unlock the tape when the operation is done (if it hasn't been
 phobos tape format --unlock 073200L6
 ```
 
-### Listing resources
+# Listing resources
 
-Once you have added a drive and a tape, you can list these resources by using their `list` command:
+Once you have added the resource you want, you can list them by using their `list` command.
+For instance, for drives and tape, you can use:
 ```
 phobos drive list
 phobos tape list
@@ -102,10 +104,10 @@ It must be specified when putting data in Phobos (which we call `putting an obje
 
 ## Writing objects
 
-To put an object, you must give the path of the file that contains your data, and an **identifier** for the data.
-For instance, if you want to put the file `/etc/hosts` in Phobos as the object `known_hosts`, do:
+To put an object, you must give the path of the file that contains your data, an **identifier** for the data, and the type of resource you want to write your data on (with the `--family` flag, which defaults to `tape` if not provided).
+For instance, if you want to put the file `/etc/hosts` in Phobos as the object `known_hosts` on RADOS pools, do:
 ```
-phobos put /etc/hosts known_hosts
+phobos put -f rados_pool /etc/hosts known_hosts
 ```
 
 Once done, you can list the object known by Phobos with:
