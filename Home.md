@@ -18,7 +18,7 @@ Phobos is distributed under the GNU LGPL Licence.
  - How to [install](Installation) Phobos and setup the related tools
  - Get started with Phobos using [simple examples](First-steps)
  - Understand the Phobos' [configuration](Configure-Phobos)
- - Check the [user-oriented commands](User-commands) and the [admin commands](Admin-commands)
+ - Check the [store commands](Store-commands) and the [admin commands](Admin-commands)
  - For a more [advanced usage](Advanced-usage) of Phobos, including commands, concepts or configuration
  - If you have questions and need answers, check the [[Q&A]]
  - To get familiarized with Phobos and exercise yourself, check the [[Examples-and-exercises]]
