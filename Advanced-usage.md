@@ -95,31 +95,22 @@ default_alias = simple
 ```
 
 Note that also like the default storage layout, if the alias is given by the client, the default alias specified in the configuration file will not be used.
-Alternatively, you can override this default value by using the 'right' option
-in your put commands:
-
-```
-# put data using a raid1 layout
-phobos put --layout raid1 file.in obj123
-
-phobos dir add --unlock dummy
-phobos tape add --unlock dummy
-phobos drive add --unlock dummy
-# put data using a simple alias
-phobos put --alias simple file.in obj123
-```
-
-Layouts can have additional parameters. For now, the only additional parameter
-is the number of replicas for raid1. This is for now specified using the
-following env variable:
-
-```
-# put data using a raid1 layout with 3 replicas
-PHOBOS_LAYOUT_RAID1_repl_count=3 phobos put --layout raid1 file.in obj123
-```
-
 
 ### Extents
 
-When putting an object in Phobos, it will be written on media in potentially
-The API function associated with this command is `phobos_admin_layout_list()`.
+As explained above, when putting data in Phobos, you can do it so that there are multiple copies of it on different media.
+Moreover, when putting data, Phobos will first attempt to find a medium that has enough space for the whole content of the file, but if it cannot, it will try to find a combination of media with enough space to do so. These parts of an object which are not replicates of the data are called `splits`.
+Finally, Phobos can manage having replica of splits: if you do not have a medium large enough to hold all the data of one object, but still want to replicate an object, as long as you have enough media, Phobos will divide the object in multiple splits and replicate those splits on different media.
+
+Both of these concepts (replicas and splits) are called `extents`. Simply put, they represent where data is stored on a medium, and are the lowest level of data representation.
+
+For these information, Phobos provides the `phobos extent list` command.
+
+This command can be provided with multiple options:
+- `--output <column_name>` to only show the given attributes of the outputted extents (if not given, will only output the object ids, if given `all`, will output every attribute),
+- `--format <format>` to output information in the specified format, defaults to "human",
+- `--pattern "<pattern>"` to filter extents based on if the `oid` respect a certain pattern,
+- `--name <medium_name>` to filter all extents based on if they are on a given medium,
+- `--degroup` to list by extents rather than by objects.
+
+**_Note:_** The accepted patterns are Basic Regular Expressions (BRE) and Extended Regular Expressions (ERE). As defined in [PostgreSQL manual](https://www.postgresql.org/docs/9.3/functions-matching.html#POSIX-SYNTAX-DETAILS), PSQL also accepts Advanced Regular Expressions (ARE), but we will not maintain this feature as ARE is not a POSIX standard.
