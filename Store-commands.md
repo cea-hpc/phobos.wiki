@@ -1,69 +1,63 @@
 Phobos provide both an Application Programming Interface and a Command Line Interface for users. Within them, commands and functions are separated between store commands and admin commands. 
 
-In this page, we will detail the store commands. Pointers to the [`API`](https://github.com/cea-hpc/phobos/tree/master/src/include/phobos_store.h) will be given when their CLI counterpart are evoked, but we will not detail the API functions here.
+In this page, we will detail the store commands, which are mainly wrappers around the API functions, and pointers to the [`API`](https://github.com/cea-hpc/phobos/tree/master/src/include/phobos_store.h) will be given when their CLI counterpart are evoked. However, we will we will not detail the API functions here.
 
-As a side note though, to use the API, the corresponding header file is `phobos_store.h`, the library to link with is `libphobos_store` (link using `-lphobos_store`), and you must link with the dependency 
+As a side note though, to use the API, you should:
+* Include the header file `phobos_store.h`
+* Link with the library `libphobos_store` (using `-lphobos_store`)
+* Link with the `glib-2` dependency (using `-lglib-2.0`)
 
-# Putting objects
+# Put and Get objects
 
-# Using the API
-You can access data in phobos using the phobos API:
+## Writing objects
 
-* Header file is `phobos_store.h`.
-* Library is `libphobos_store` (link using `-lphobos_store`).
-* Dependency: glib-2 (link using `-lglib-2.0`)
+To put an object in Phobos, use the `phobos put` command. Its API counterpart is the `phobos_put()` function. To work, two values must be specified:
+- the source file which contains the data to put,
+- the **identifier** to address the data for later retrieval.
 
-Calls for writing and retrieving objects are `phobos_put()` and
-`phobos_get()`.
+Moreover, to inform Phobos about where to put the data, you can specify the family of resources on which the data should be written (using the `--family` option, currently either with the value `dir`, `tape` or `rados_pool`). If not given, it will default to tape.
 
-# Using the CLI
-The CLI wraps `phobos_put()` and `phobos_get()` calls.
-
-## Writting objects
-When pushing an object you need to specify an **identifier** that can be later
-used to retrieve this data.
-
-Phobos also allows specifying an arbitrary set of attributes (key-values) to be
-attached to the object. They are specified when putting the object using the
-'-m' option.
+For instance, a basic call to `phobos put` is:
 ```
-# phobos put <file>       <id>      --metadata  <k=v,k=v,...>
-phobos put  myinput_file  foo-12345 --metadata  user=$LOGNAME,\
-    put_time=$(date +%s),version=1
+phobos put --family dir myinput_file foo-12345
 ```
 
-A newer version of an object can be pushed in a phobos system. In this case, the
-old version is considered deprecated, and basic operations can no longer be
-executed on it if its version number is not given.
-
+Moreover, Phobos allows you to specify additional information when using `phobos put`:
+- an arbitrary set of attributes (key-values) to be attached to the object. They are specified when putting the object using the
+'--metadata' option:
 ```
-echo "new data" >> myinput_file
+# phobos put <file> <id> --metadata  <k=v,k=v,...>
+phobos put myinput_file foo-12345 --metadata  user=$LOGNAME,put_time=$(date +%s)
+```
+
+- Whether the put is for a newer version of an object, using the `--overwrite` option. If not provided, Phobos will only attempt to put the object (so if it already exists, Phobos will give back an error), but if provided, Phobos will either insert or update the object, depending on its state in the database (depending on its existence). In the later case, the old version is considered deprecated, and basic operations can no longer be executed on it if its version number is not given (for more information, go to the [Object Versioning](#Object-versioning) section.
+```
 phobos put --overwrite myinput_file foo-12345
 ```
 
-For better performances when writing to tape, it is recommanded to write batches
-of objects in a single put command. This can be done using `phobos mput`
-command.
+## Multiple write
 
-`phobos mput` takes as agument a file that contains a list of input files (one
-per line) and the corresponding identifiers and metadata, with the following format:
+For better performances when writing to tape, it is recommanded to write batches of objects in a single put command. This can be done using `phobos mput` command.
 
-`<src_file>  <object_id>  <metadata|->`.
+`phobos mput` takes as agument a file that contains a list of input files (one per line) and the corresponding identifiers and metadata, with the following format: `<src_file>  <object_id>  <metadata|->`.
 
-Example of input file for mput:
+Example of an input file for mput called `list_file`:
 ```
 /srcdir/file.1      obj0123    -
 /srcdir/file.2      obj0124    user=foo,md5=xxxxxx
 /srcdir/file.3      obj0125    project=29DKPOKD,date=123xyz
 ```
-The mput operation is simply:
+
+Then, using this file, you can do the following:
 ```
 phobos mput list_file
 ```
 
+**_Note_:** this command currently only does a series of calls to the `phobos_put()` API function, there is no `phobos_mput()` function as of yet.
+
 ## Reading objects
-To retrieve the data of an object, use `phobos get`. Its arguments are the
-identifier of the object to be retrieved, as well as a path of target file.
+
+To retrieve the data of an object, use `phobos get`. Its API counterpart is the `phobos_get()` function. Its arguments are the identifier of the object to be retrieved, as well as a path to a file where the data should be written.
 
 For example:
 ```
@@ -76,104 +70,111 @@ phobos get --uuid aabbccdd --version 2 obj0123 /tmp/obj0123.back
 ```
 
 ## Reading object attributes
-To retrieve custom object metadata, use `phobos getmd`:
+
+To retrieve the user-defined metadata of an object (specified at put using `--metadata`) custom object metadata, use `phobos getmd` command:
 ```
 $ phobos getmd obj0123
 cksum=md5:7c28aec5441644094064fcf651ab5e3e,user=foo
 ```
 
-## Deleting objects
-To delete an object, use `phobos del[ete]`:
+Its API counterpart is the `phobos_getmd()` function. 
+
+# Object versioning
+
+Phobos can manage multiple versions and generations of an object. The former are for the same object (i.e. an object `foo` was overwritten multiple times), while the later are for objects that share the same `oid` but are completely unrelated in their content or associated metadata.
+
+With the concepts of versions and generations, Phobos sets a number of rules to manage object versioning:
+- There is always only one version of a `living` object (identified only by its `oid`),
+- All prior versions of an object are called `deprecated` (identified by their `uuid` and `versions`),
+- All `deprecated` versions can still be accessed,
+- Every object can be moved between the `living` and `deprecated` states, as long as this movement does not result in a conflict with the first rule.
+
+Moreover, there can be multiple versions of an object, but Phobos also allows multiple *generations* of an object. This corresponds to Phobos allowing the reuse of an object identified, as long as it does not conflict with the above rules.
+
+Finally, we will detail below the `delete` and `undelete` commands, which are commands to move objects from the living state to the deprecated state, and vice-versa.
+
+**_Note:_** we currently have no mechanism to completely remove an object from the database and the corresponding data from the system, this is an ongoing development.
+
+## Deleting and restore objects
+
+To delete an object, use the `phobos del[ete]` command:
 ```
 phobos del obj0123
 ```
 
-WARNING: the object will not be completely removed from the phobos system ie.
-its data will still exist and be accessible. Thus the object is considered as
-deprecated and basic operations can no longer be executed on it if its
-uuid/version is not given. A future feature will allow the complete removal of
-an object.
+To revert this deletion, you can use the `phobos undel[ete]` command, which require either an `oid` or an `uuid`. If given an `oid`, the command will restore the most recent version of the object with that `oid` (meaning if an `oid` corresponds to different generations of objects, only the most recent one will be restored). If given an `uuid`, the command will restore the most recent version of the object with that `uuid`.
 
-This deletion can be reverted using `phobos undel[ete]`:
+For instance, you can:
 ```
-phobos undel obj0123
+phobos undel oid obj0123
+phobos undel uuid uuid0123
 ```
 
-To revert an object deletion, the object ID needs not to be used by a living
-object.
+The API counterparts of these commands are the `phobos_delete()` and `phobos_undelete()` functions. 
 
-## Listing objects
-To list objects, use `phobos object list`:
+# Listing objects
+
+To list objects, use the `phobos object list` command. Its API counterpart is the `phobos_store_object_list()` function.
+
+For instance:
+```
+$ phobos object list
+obj01
+obj02
+```
+
+Moreover, the command has multiple options available:
+- `--deprecated` to show list deprecated objects,
+- `--metadata <key=value>` to filter objects based on if they have the given list of `key=value` couples,
+- `--output <column_name>` to only show the given attributes of the outputted objects (if not given, will only output the names, if given `all`, will output every attribute),
+- `--pattern "<pattern>"` to filter object based on if their `oid` respect a certain pattern
+- `--max-width <n>` to truncate the width of the `user_md` (user-defined metadata`) column, must be >= to 5, defaults to 30,
+- `--no-trunc` to not truncate the `user_md` column
+
+**_Note:_** The accepted patterns are Basic Regular Expressions (BRE) and Extended Regular Expressions (ERE). As defined in [PostgreSQL manual](https://www.postgresql.org/docs/9.3/functions-matching.html#POSIX-SYNTAX-DETAILS), PSQL also accepts Advanced Regular Expressions (ARE), but we will not maintain this feature as ARE is not a POSIX standard.
+
+Here are some examples of these options:
 ```
 $ phobos object list --output oid,user_md
 | oid   | user_md         |
 |-------|-----------------|
 | obj01 | {}              |
 | obj02 | {"user": "foo"} |
+
+$ phobos object list --pattern "*01*"
+obj01
+
+$ phobos object list --metadata user=foo
+obj02
+
+$ phobos object list --metadata user=foo --output oid,user_md
+| oid   | user_md         |
+|-------|-----------------|
+| obj02 | {"user": "foo"} |
+
+$ phobos object list --output oid,user_md --max-width 10
+| oid   | user_md    |
+|-------|------------|
+| obj01 | {}         |
+| obj02 | {"user...} |
 ```
 
-You can add a pattern to match object oids:
-```
-phobos object list "obj.*"
-```
+# Locating objects
 
-The accepted patterns are Basic Regular Expressions (BRE) and Extended
-Regular Expressions (ERE). As defined in [PostgreSQL manual](https://www.postgresql.org/docs/9.3/functions-matching.html#POSIX-SYNTAX-DETAILS),
-PSQL also accepts Advanced Regular Expressions (ARE), but we will not maintain
-this feature as ARE is not a POSIX standard.
-
-The option '--metadata' applies a filter on user metadata
-```
-phobos object list --metadata user=foo,test=abd
-```
-
-The option '--deprecated' allows one to list deprecated objects ie. older object
-versions or deleted objects
-```
-phobos object list --deprecated
-```
-
-## Listing extents
-To list extents, use `phobos extent list`:
-```
-$ phobos extent list --output oid,ext_count,layout,media_name
-| oid  | ext_count | layout | media_name             |
-|------|-----------|--------|------------------------|
-| obj1 |         1 | simple | ['/tmp/d1']            |
-| obj2 |         2 | raid1  | ['/tmp/d1', '/tmp/d2'] |
-```
-
-The option `--degroup` outputs an extent per row instead of one object per row:
-```
-$ phobos extent list --degroup --output oid,layout,media_name
-| oid  | layout | media_name  |
-|------|--------|-------------|
-| obj1 | simple | ['/tmp/d1'] |
-| obj2 | raid1  | ['/tmp/d1'] |
-| obj2 | raid1  | ['/tmp/d2'] |
-```
-
-The option `--name` applies a filter on a medium's name. Here, the name does not
-accept a pattern.
-```
-phobos extent list --name tape01
-```
-
-You can add a POSIX pattern to match oids, as described in "Listing objects"
-section:
-```
-phobos extent list "obj.*"
-```
-
-## Locating objects
-Tapes can move from one drive to another, and be reachable from different
-hosts. The locate command helps you find the best host to reach your object:
+As some types of media can be moved from one device to another, and from one host to another, the objects they hold can be reached from different hosts. To help you find the best host to reach an object (according to some heuristics that are detailed in the [[Advanced usage]] page), Phobos provides the `phobos locate` command (and its API counterpart the `phobos_locate()` function):
 ```
 phobos locate obj0123
 ```
 
-A `--best-host` option is also available for the get command, to retrieve the
-object only if the request is executed on the best host:
+This will give you the host name of which it is most optimal to do your `phobos get`. Also, as part of its functioning, the locate command will preemptively attribute those media to the outputted host, so that a following `get` call can have the necessary media/devices ready to be used.
+
+This command can also take different options to more precisely target which object you want to locate:
+- `--uuid <uuid>` to target a specific object uuid,
+- `--version <n>` to target a specific object version (if not given, will target the most recent one),
+
+Moreover, the `phobos locate` command can also take a `--focus-host` parameter, which will tell the locate command that, if an object can be reached from multiple hosts in an equal fashion (according to the heuristics detailed in [[Advanced usage]]), the host given by the user should be preferred. This is especially useful for load balancing purposes.
+
+Finally, a `--best-host` option is also available for the get command, to retrieve the object only if the request is executed on the best host:
 ```
 phobos get --best-host obj0123 /tmp/obj0123.back
 ```
