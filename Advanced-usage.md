@@ -19,10 +19,6 @@ Using this definition of a Phobos server, we can then parallelize Phobos so that
 
 ![image](https://user-images.githubusercontent.com/81617608/225018506-f59a5055-be87-4bd7-bbdc-0d1849233fa4.png)
 
-# TODO
-layout, lyt-params, alias
-force unlock
-
 # Storage layouts
 
 When putting data in Phobos, you can specify which storage layout you want and characteristics about this layout.
@@ -50,7 +46,7 @@ Similarly, to specify the layout and its parameters in the API, you have to use 
 
 In the configuration file (see [[Configure Phobos]] for more information), especially in the `store` section, you can define the `default_layout` key. The associated value will be used as the default layout for putting data if not provided by the client in the API or CLI.
 
-In case a default layout is given in the configuration file and a layout is provided at put, the later will be used if valid.
+In case a default layout is given in the configuration file and a layout is provided at `put`, the later will be used if valid.
 
 Moreover, you can also define in the configuration file the default parameters to use. Those are however defined per layout, meaning you have to put them in another section, called `[layout_<layout]`, and define in it the key `lyt-params` with the value a list of comma-separated key=value.
 
@@ -63,17 +59,40 @@ default_layout = raid1
 repl_count = 2 
 ```
 
-If an alias is defined, you can set it as default instead of the layout:
+However, do note that if the layout parameters have been provided by the user during the `put` call, the ones in the configuration file will not be used, even though they may specify more information than given by the client.
 
+## Default aliases
+
+Phobos also provides a way to generate templates to ease the process of putting data.
+These templates are called `alias`, and are defined in the configuration file as their own section, in the form of `[alias "<alias name>"]`.
+
+The aliases can define multiple parameters, which are the family to use, the layout, layout parameters and tags for the `put` call (which will we use to write data on a specific subset of media).
+
+For instance, in the configuration file we use for [testing](https://github.com/cea-hpc/phobos/tree/master/tests/phobos.conf), we define the `simple` alias, which corresponds to just writing data in Phobos without additional copies. Its definition is the following:
+```
+[alias “simple”]
+family = tape
+layout = raid1
+lyt-params = repl_count=1
+tags = foo-tag
+```
+
+Moreover, the `phobos put` command also has an option to specify the alias to use.
+For instance:
+```
+phobos put --alias simple file.in obj123
+```
+
+This will read the configuration file and use the information specified for that alias to complete the rest of the `put` call.
+
+Moreover, just like you can define a default storage layout in the store section, you can also define a default alias, so that a `put` without option will still work out.
+For instance:
 ```
 [store]
 default_alias = simple
-
-[alias "simple"]
-layout = raid1
-lyt-params = repl_count=1
 ```
 
+Note that also like the default storage layout, if the alias is given by the client, the default alias specified in the configuration file will not be used.
 Alternatively, you can override this default value by using the 'right' option
 in your put commands:
 
