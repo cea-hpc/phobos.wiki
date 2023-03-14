@@ -7,6 +7,8 @@ As a side note though, to use the API, you should:
 * Link with the library `libphobos_admin` (using `-lphobos_admin`)
 * Link with the `glib-2` dependency (using `-lglib-2.0`)
 
+**_Note:_** There is currently no API functions for medium management, they are located in the [DSS API](https://github.com/cea-hpc/phobos/tree/master/src/include/pho_dss.h), such as the `dss_media_set()` generic function.
+
 # Launching phobosd
 
 To use phobos, a daemon called phobosd needs to be launched. It mainly manages the drive/media allocation and sets up resources to read or write your data.
@@ -40,21 +42,13 @@ phobos tape add dummy
 phobos rados_pool add dummy
 ```
 
-Additionally, when adding a medium, you can specify a set of tags to give information or differentiate media by using the `--tags` option.
-For instance:
-```
-phobos dir add --tags foo,bar /tmp/dummy
-```
-
-**_Note:_** There is currently no API functions for adding any type of medium, they are located in the [DSS API](https://github.com/cea-hpc/phobos/tree/master/src/include/pho_dss.h), as the `dss_media_set()` generic function.
-
 # Tape specific options
 
 When adding a tape, you must also specify a `--type` which corresponds to the tape technology.
 Also, you can specify a `--fs` option, which will indicate the filesystem type used on the tape. It defaults to `LTFS`.
 For instance:
 ```
-phobos tape add --tags lto5 --fs LTFS P00000L5
+phobos tape add --type lto5 --fs LTFS P00000L5
 ```
 
 # Adding device
@@ -163,12 +157,9 @@ phobos drive status
 
 The API function for this is `phobos_admin_device_status()`.
 
-
-
 # Setting access
-Media can be set to accept or reject some types of operation. We distinguish
-three kinds of operation: put (P), get (G) and delete (D).
 
+Media can be set to accept or reject some types of operation. We distinguish three kinds of operation: put (P), get (G) and delete (D).
 ```
 # Set medium access: allow get and delete, forbid put
 phobos tape set-access GD 073000L8
@@ -180,14 +171,14 @@ phobos dir set-access +PG /path/to/dir
 phobos tape set-access -- -P 073000L8
 ```
 
-# Tagging resources
-Phobos implements a flexible mechanism to partition storage resources into
-(possibly overlapping) subsets.
+There is currently no API function for this.
 
+# Tagging media
+
+Phobos implements a flexible mechanism to partition storage resources into (possibly overlapping) subsets.
 This mechanism is based on **tags**.
 
-Multiple tags can be associated to the storage media at creation time or later
-on:
+Multiple tags can be associated to the storage media at creation time or later on:
 ```
 # Add media with tags "class1" and "project2"
 phobos tape add --tags class1,project2 --type LTO8 [073000-073099]L8
@@ -204,15 +195,14 @@ Media can be listed following their tags:
 phobos tape list --tags class1,project2
 ```
 
-When pushing objects to phobos, you can then restrict the subset of resources
-that can be used to store data by specifying tags with the `--tags` option.
+When pushing objects to Phobos, you can then restrict the subset of resources that can be used to store data by specifying tags with the `--tags` option.
 
 ```
 # The following command will only use media with tags 'class1' AND 'projX'
 phobos put --tags class1,projX /path/to/obj objid
 ```
 
-* If several tags are specified for put, phobos will only use media having
+* If several tags are specified for put, Phobos will only use media having
 **all** of the specified tags.
 * A media is selected if its tags **include** the tags specified for the put
 operation.
@@ -230,123 +220,41 @@ The following table illustrates conditions for matching tags:
 | C           | A,B        | no      |
 | A,C         | A,B        | no      |
 
-# Locating media
-Phobos allows you to locate its media by answering you on which host you should
-execute phobos commands or calls that require access to a specific medium.
+There is no API function for this as of yet.
 
+# Locating medium
+
+Phobos allows you to locate a medium by answering you on which host you should execute Phobos commands or calls that require access to a specific medium.
+For instance:
 ```
-phobos tape locate 073000L8
-phobos dir locate /path/to/dir
-```
+$ phobos tape locate 073000L8
+localhost
 
-# Media families
-
-For now, phobos supports 2 families of storage devices: tapes and directories.
-
-* Tapes are media accessed by drives.
-  * Drives are managed by `phobos drive ...` commands
-  * Tapes are managed by `phobos tape ...` commands
-* Directories are self-accessible. They do not need drives to be read.
-  * Directories are managed by `phobos dir ...` commands.
-
-To specify the default family where data is to be written, specify it in the
-phobos configuration file:
-
-```
-[store]
-# indicate 'tape' or 'dir' family
-default_family = tape
+$ phobos dir locate /path/to/dir
+other_host
 ```
 
-Alternatively, you can override this value by using the '--family' option of
-your put commands:
-
-```
-# put data to directory storage
-phobos put --family dir file.in obj123
-```
-
-# Storage layouts
-
-For now, phobos only supports the 'raid1' storage layout, for mirroring.
-
-The 'simple' storage layout can be obtained by modifiying the number of
-replicas to 1.
-
-The default layout to use when data is written can be specified in the phobos
-configuration file, in case multiple are defined:
-
-```
-[store]
-default_layout = raid1
-```
-
-If an alias is defined, you can set it as default instead of the layout:
-
-```
-[store]
-default_alias = simple
-
-[alias "simple"]
-layout = raid1
-lyt-params = repl_count=1
-```
-
-Alternatively, you can override this default value by using the 'right' option
-in your put commands:
-
-```
-# put data using a raid1 layout
-phobos put --layout raid1 file.in obj123
-
-phobos dir add --unlock dummy
-phobos tape add --unlock dummy
-phobos drive add --unlock dummy
-# put data using a simple alias
-phobos put --alias simple file.in obj123
-```
-
-Layouts can have additional parameters. For now, the only additional parameter
-is the number of replicas for raid1. This is for now specified using the
-following env variable:
-
-```
-# put data using a raid1 layout with 3 replicas
-PHOBOS_LAYOUT_RAID1_repl_count=3 phobos put --layout raid1 file.in obj123
-```
-
-# Configuring device and media types
-
-## Supported tape models
-
-The set of tape technologies supported by phobos can be modified by
-configuration.
-
-This list is used to verify the model of tapes added by administrators.
-```
-[tape_model]
-# comma-separated list of tape models, without any space
-# default: LTO5,LTO6,LTO7,LTO8,T10KB,T10KC,T10KD
-supported_list = LTO5,LTO6,LTO7,LTO8,T10KB,T10KC,T10KD
-```
+The associated API function is `phobos_admin_medium_locate()`.
 
 # Listing resources
 
-Any device or media can be listed using the 'list' operation. For instance,
-the following will list all the existing tape identifiers:
+## Device and media
+
+Any device or media can be listed using the 'list' operation.
+For instance:
 ```
-phobos tape list
+$ phobos tape list
+073000L8
+073001L8
 ```
 
-The 'list' output can be formatted using the --output option, following a list
-of comma-separated attributes:
-```
-phobos tape list --output stats.phys_spc_used,tags,adm_status
-```
+Moreover, these commands have multiple options available:
+- `--output <column_name>` to only show the given attributes of the outputted objects (if not given, will only output the names, if given `all`, will output every attribute),
+- `--format <format>` to output information in the specified format, defaults to "human",
+- for media, `--tags <tags_list>` to filter them based on their annoted tags,
+- for drives, `--model <model>` to filter on the drive models.
 
-If the attribute 'all' is used, then the list is printed with full details:
-```
-phobos tape list --output all
-```
+There is currently no API function for this.
 
-Other options are available using the --help option.
+## Extents
+The API function associated with this command is `phobos_admin_layout_list()`.
