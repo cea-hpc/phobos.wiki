@@ -244,9 +244,7 @@ phobos drive status
 
 The API function for this is `phobos_admin_device_status()`.
 
-## Listing resources
-
-### Device and media
+## Listing devices and media
 
 Any device or media can be listed using the 'list' operation.
 For instance:
@@ -263,6 +261,3 @@ Moreover, these commands have multiple options available:
 - for drives, `--model <model>` to filter on the drive models.
 
 There is currently no API function for this.
-
-### Extents
-The API function associated with this command is `phobos_admin_layout_list()`.
