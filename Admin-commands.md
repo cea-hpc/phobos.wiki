@@ -18,6 +18,8 @@ To launch/stop the daemon:
 # systemctl start/stop phobosd
 ```
 
+## Ping the daemon
+
 To test that the daemon is currently running, Phobos provides the `phobos ping` command:
 ```
 phobos ping
@@ -33,7 +35,9 @@ For instance, the following will give the contents of the /dev/changer library:
 phobos lib scan /dev/changer
 ```
 
-# Adding media
+# Add a device or medium to the system
+
+## Adding media
 
 To add a medium, you can use the `add` commands provided for each type of resource (currently `dir`, `tape` and `rados_pool`):
 ```
@@ -42,7 +46,7 @@ phobos tape add dummy
 phobos rados_pool add dummy
 ```
 
-# Tape specific options
+### Tape specific options
 
 When adding a tape, you must also specify a `--type` which corresponds to the tape technology.
 Also, you can specify a `--fs` option, which will indicate the filesystem type used on the tape. It defaults to `LTFS`.
@@ -51,7 +55,7 @@ For instance:
 phobos tape add --type lto5 --fs LTFS P00000L5
 ```
 
-# Adding device
+## Adding device
 
 To add a device, you can use the `add` commands provided for each type of resource (currently `dir`, `drive` and `rados_pool`):
 ```
@@ -66,11 +70,13 @@ It is recommended to specify a device path which is persistent after reboot (eg.
 
 **_Note:_** the commands to add a directory and a rados_pool both add these two resources as their own medium and device, meaning to add a `dir`/`rados_pool` medium and a `dir`/`rados_pool` device, you only have to do the above command once. However, as tapes can be read by different drives, they are two separate resources, and you must add each individually.
 
-# Resource lock
+# Resource management
+
+## Resource lock
 
 The two commands explained below (`lock` and `unlock`) are asynchronous by default: the resource status is updated in the database, then the daemon is notified for a device update.
 
-## Locking resources
+### Locking resources
 
 A device or media can be locked using their `lock` commands. If locked, they cannot be used for subsequent 'put' or 'get' operations.
 For instance:
@@ -83,7 +89,7 @@ For devices, the 'lock' command accepts a `--wait` option, which waits for the c
 
 **_Note:_** For devices, the API function is `phobos_admin_device_lock()`, and for media, there is currently no API function available.
 
-## Unlocking resources
+### Unlocking resources
 
 By default, when a resource (`dir`, `tape`, `drive`, `rados_pool`) is added in the system, it is considered locked.
 To unlock them, either use:
@@ -102,7 +108,7 @@ The command can also take a `--force` option, which will force the unlocking the
 
 **_Note:_** For devices, the API function is `phobos_admin_device_unlock()`, and for media, there is currently no API function available.
 
-# Formatting media
+## Formatting media
 
 By default, when a medium (`dir`, `tape`, `rados_pool`) is added in the system, it is considered blank, and thus unusable.
 To change this status, it has to be formatted:
@@ -119,7 +125,7 @@ phobos tape format --unlock --nb-streams 3 [073200-073222]L6
 
 With this command, a maximum of 3 requests for media formatting will be sent at a time, and the client will wait a format is done before sending another. If nothing or 0 is specified, no limit is applied.
 
-# Migrating drives
+## Migrating drives
 
 Phobos allows changing the host of drive by using the `phobos drive migrate` command.
 Drives information will be updated only if they are not currently used by the system i.e. no daemon is using them.
@@ -131,7 +137,7 @@ phobos drive migrate host2 /dev/mapper/LT06-012345
 
 The associated API function is `phobos_admin_drive_migrate()`.
 
-# Removing drives
+## Removing drives
 
 Phobos allows the removal of drives from its system, by using the `phobos drive delete` command, and its API counterpart `phobos_admin_device_delete()`.
 For instance:
@@ -141,23 +147,7 @@ phobos drive delete /dev/mapper/LT06-012345
 
 Drives will be removed only if they are not currently used by the system i.e. no daemon is using them.
 
-# Querying the status of the drives
-
-In order to have a complete view of the drives (which tape is loaded, ongoing I/Os, etc.) a query can be sent to the daemon through:
-
-```
-phobos drive status
-|   address | device   | media    | mount_path      | name     | ongoing_io   |     serial |
-|-----------|----------|----------|-----------------|----------|--------------|------------|
-|         6 | /dev/sg7 |          |                 | /dev/st6 |              | 1933008059 |
-|         7 | /dev/sg8 | Q00000L6 | /mnt/phobos-sg8 | /dev/st7 | False        | 1291610660 |
-```
-
-`address` is the drive index as shown by `mtx status`. `ongoing_io` can be either true or false indicating whether an I/O is ongoing on the corresponding drive.
-
-The API function for this is `phobos_admin_device_status()`.
-
-# Setting access
+## Setting access
 
 Media can be set to accept or reject some types of operation. We distinguish three kinds of operation: put (P), get (G) and delete (D).
 ```
@@ -173,7 +163,7 @@ phobos tape set-access -- -P 073000L8
 
 There is currently no API function for this.
 
-# Tagging media
+## Tagging media
 
 Phobos implements a flexible mechanism to partition storage resources into (possibly overlapping) subsets.
 This mechanism is based on **tags**.
@@ -222,7 +212,9 @@ The following table illustrates conditions for matching tags:
 
 There is no API function for this as of yet.
 
-# Locating medium
+# Information retrieval
+
+## Locating medium
 
 Phobos allows you to locate a medium by answering you on which host you should execute Phobos commands or calls that require access to a specific medium.
 For instance:
@@ -236,9 +228,25 @@ other_host
 
 The associated API function is `phobos_admin_medium_locate()`.
 
-# Listing resources
+## Querying the status of the drives
 
-## Device and media
+In order to have a complete view of the drives (which tape is loaded, ongoing I/Os, etc.) a query can be sent to the daemon through:
+
+```
+phobos drive status
+|   address | device   | media    | mount_path      | name     | ongoing_io   |     serial |
+|-----------|----------|----------|-----------------|----------|--------------|------------|
+|         6 | /dev/sg7 |          |                 | /dev/st6 |              | 1933008059 |
+|         7 | /dev/sg8 | Q00000L6 | /mnt/phobos-sg8 | /dev/st7 | False        | 1291610660 |
+```
+
+`address` is the drive index as shown by `mtx status`. `ongoing_io` can be either true or false indicating whether an I/O is ongoing on the corresponding drive.
+
+The API function for this is `phobos_admin_device_status()`.
+
+## Listing resources
+
+### Device and media
 
 Any device or media can be listed using the 'list' operation.
 For instance:
@@ -256,5 +264,5 @@ Moreover, these commands have multiple options available:
 
 There is currently no API function for this.
 
-## Extents
+### Extents
 The API function associated with this command is `phobos_admin_layout_list()`.
