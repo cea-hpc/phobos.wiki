@@ -96,7 +96,7 @@ default_alias = simple
 
 Note that also like the default storage layout, if the alias is given by the client, the default alias specified in the configuration file will not be used.
 
-### Extents
+# Extents
 
 As explained above, when putting data in Phobos, you can do it so that there are multiple copies of it on different media.
 Moreover, when putting data, Phobos will first attempt to find a medium that has enough space for the whole content of the file, but if it cannot, it will try to find a combination of media with enough space to do so. These parts of an object which are not replicates of the data are called `splits`.
