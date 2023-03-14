@@ -163,6 +163,31 @@ phobos tape set-access -- -P 073000L8
 
 There is currently no API function for this.
 
+## Concurrency lock cleaning
+
+As part of its internal functioning, Phobos uses lock for managing resources concurrently.
+They are different from the locks admins can pose on resources to prevent their usage altogether.
+
+To clean the first type of locks that may still exist after a daemon crash for instance, use the `phobos lock clean` command.
+Its API counterpart is the `phobos_admin_clean_locks()` function.
+
+By default, if the locks to clean belong to a host on which there is an active Phobos daemon, the command will fail.
+
+This command has multiple parameters available:
+- `--force` to clean locks even if the daemon is online,
+- `--global` to clean every lock either on all host if given alongside `--force` or owned by the local host,
+- `--type` to clean locks of a certain type, which are currently either `device`, `media`, `object` or `media_update`,
+- `--family` to clean locks of a certain family, either `dir` or `tape`,
+- `--ids` to clean specific locks.
+
+Here are some examples of the command:
+```
+phobos lock clean --type media --family dir --global --force
+phobos lock clean --type object --ids 3
+phobos lock clean --global --force --type media_update --ids 2 3
+phobos lock clean --type media_update --family tape
+```
+
 ## Tagging media
 
 Phobos implements a flexible mechanism to partition storage resources into (possibly overlapping) subsets.
