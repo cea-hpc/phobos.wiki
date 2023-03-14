@@ -127,9 +127,10 @@ Moreover, the command has multiple options available:
 - `--deprecated` to show list deprecated objects,
 - `--metadata <key=value>` to filter objects based on if they have the given list of `key=value` couples,
 - `--output <column_name>` to only show the given attributes of the outputted objects (if not given, will only output the names, if given `all`, will output every attribute),
-- `--pattern "<pattern>"` to filter object based on if their `oid` respect a certain pattern
+- `--format <format>` to output information in the specified format, defaults to "human",
+- `--pattern "<pattern>"` to filter object based on if their `oid` respect a certain pattern,
 - `--max-width <n>` to truncate the width of the `user_md` (user-defined metadata`) column, must be >= to 5, defaults to 30,
-- `--no-trunc` to not truncate the `user_md` column
+- `--no-trunc` to not truncate the `user_md` column.
 
 **_Note:_** The accepted patterns are Basic Regular Expressions (BRE) and Extended Regular Expressions (ERE). As defined in [PostgreSQL manual](https://www.postgresql.org/docs/9.3/functions-matching.html#POSIX-SYNTAX-DETAILS), PSQL also accepts Advanced Regular Expressions (ARE), but we will not maintain this feature as ARE is not a POSIX standard.
 
