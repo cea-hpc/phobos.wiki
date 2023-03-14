@@ -75,9 +75,9 @@ It is mandatory to specify a media type (like LTO8, T10KD...) with option `-t`:
 phobos tape add --type lto6 073200L6
 ```
 
-**Note1:** this operation requires no access to the medium.
+**_Note1:_** this operation requires no access to the medium.
 
-**Note2:** the set of supported media types, drive types, and compatibility rules between drives and media are configurable. See the [[Configure Phobos]] page for more details.
+**_Note2:_** the set of supported media types, drive types, and compatibility rules between drives and media are configurable. See the [[Configure Phobos]] page for more details.
 
 Just like the drives, when a tape is added to Phobos, it is added in a locked state, and just as for drives, you can use the `--unlock` option of `phobos tape add`.
 
