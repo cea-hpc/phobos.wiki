@@ -1,3 +1,5 @@
+Please note that in this page, we will use the term `configuration file` to mean ways to configure Phobos. This term encompasses both the actual configuration file and the alternative configuration methods as explained [here](Configure-Phobos#alternative-configuration-specification).
+
 # General architecture
 
 To properly function, Phobos uses a daemon called the `phobosd` (internally called the Local Resource Scheduler (LRS)). It centralizes all requests on its node and schedules them in an optimized way. However, it is not responsible for any I/O, which are left to the client, but rather reserves media, handle load/unload of the later on devices, and the mounting of the underlying filesystems.
