@@ -240,7 +240,7 @@ In your configuration file, change the `dbname` to `phobos27`, then restart the 
 
 
 
-### Advanced commands script
+# Advanced commands script
 
 Here is the script that should be run before the [Advanced commands](#Advanced-commands) section:
 ```
