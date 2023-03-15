@@ -8,12 +8,16 @@ sudo -u postgres scripts/phobos_db_local setup_db -s -d <database name> -p phobo
 ```
 This will use the script provided by Phobos (in `scripts/phobos_db_local`) to setup the DB. It needs to be run as the `postgres` user because only it can create databases. You then ask the script to setup the database with the name you provided (for instance, `phobos_test` for our own testing) and create the user `phobos` to access it.
 
+***
+
 ## `Cannot contact 'phobosd': will abort: Transport endpoint is not connected` when trying to put or get objects
 
 The phobosd hasn't been started, use the following command:
 ```
 systemctl start phobosd
 ```
+
+***
 
 ## `Cannot PUT '<file>' to objid(s) '<oid>' (No space left on device)` when trying to put an object
 
@@ -38,6 +42,8 @@ phobos put --family dir <file name> <object id>
 
 - At this point, try again your put command. If it still fails, then it most likely is that your media do not have enough space left. To know this, check the `stats.logc_spc_used` and `stats.phys_spc_free` columns of the `list` command for the medium type you want to use, and compare them to the size of the data you want to put.
 To rectify this, either add more media of that type, or try using another type.
+
+***
 
 ## `Invalid argument` when trying to use the SCSI library
 
