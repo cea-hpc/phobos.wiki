@@ -4,11 +4,11 @@ This page recapitulates our plan for the future of Phobos, in order of implement
 - deprecated stats -> retrieve information about the number of deprecated objects on a medium -> ongoing
 - extent migration -> migrate extents from one medium to another -> ongoing
 - repack/cleanup -> complete deletion of an object and its extent from the system and media -> ongoing
-- multi-library support -> support multiple library in a single Phobos instance -> ongoing
-- RAIT -> implementation of the RAIT storage layout
-- grouped put -> group multiple put requests into a single one
-- optimized management of media tags -> ???
-- mandatory tagging -> ???
+- multi-library support -> support multiple libraries in a single Phobos instance -> ongoing
+- Erasure Coding -> implementation of an Erasure Coding storage layout
+- grouped put -> group multiple put requests into a single one and optimize medium usage
+- auto tags -> have a pool of untagged tapes that can be selected and tagged when the number of tapes of a given tag drops to 0
+- mandatory tagging -> define a set of tags that must be specified at put (manage communities of users)
 - auto tagging -> have a reserve of media that can be used if other media of a certain tag are full, so that they are tagged as belonging to that group
 - internal HSM management -> manage HSM requests from one storage tier to another
 - disaster recovery -> recovering the database and information about objects and such after a failure
