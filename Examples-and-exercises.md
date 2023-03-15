@@ -35,9 +35,9 @@ Since the database is empty, we should not see any output. If the command fails,
 Before we can write data, we need to have somewhere to write. In Phobos, that somewhere is referred to as a **medium**. A medium can only be accessed though a `device`.
 
 Phobos can manage three types of resources (i.e. medium):
--[dir]        any POSIX filesystem;
--[tape]       magnetic tapes inside a library;
--[rados\_pool] a pool of RADOS objects inside a Ceph cluster.
+- **dir**, any POSIX filesystem;
+- **tape**, magnetic tapes inside a library;
+- **rados_pool**, a pool of RADOS objects inside a Ceph cluster.
 
 In this tutorial, we will not use RADOS pools since their management is very similar to POSIX directories and require some knowledge of Ceph.
 
