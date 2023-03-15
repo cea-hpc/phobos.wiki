@@ -53,7 +53,7 @@ When using the library (such as when running `phobos lib scan`), if Phobos retur
 <ERROR> scsi_element_status failed for type 'drives': Invalid argument
 ```
 
-It may be a tape library limitation. For some type of tape libraries, for instance IBM libraries, one can't query a drive's serial number and it's volume label in the same request. To prevent this, Phobos can separate the query in two by activating the parameter 'sep_sn_query' in the section, with the value either `0` to not separate the requests or `1` to separate them.
+It may be a tape library limitation. For some type of tape libraries, for instance IBM libraries, one can't query a drive's serial number and it's volume label in the same request. To prevent this, Phobos can separate the query in two by activating the parameter 'sep_sn_query' in the `[lib_scsi]` section, with the value either `0` to not separate the requests or `1` to separate them.
 
 ```
 [lib_scsi]
