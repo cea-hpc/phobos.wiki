@@ -151,7 +151,7 @@ Before going through this section, remember to run the [script](#Advanced-comman
 
 In your configuration file, change the `dbname` to `phobos21`, then restart the phobosd and:
 1. Create then add to the database a set of 10 directories such as:
-  - they are named *tuto\{1..10\*};
+  - they are named *tuto{1..10}*;
   - the first two get the tag *cache*;
   - the last five get the tag *archive*;
   - the last two also get the tag *read-only*.
