@@ -106,7 +106,7 @@ This needs to be done by a central component: `phobosd`.
 systemctl start phobosd
 ```
 
-The daemon should be up and running. Use `phobos ping` to see if it is able to accept new requests.\\
+The daemon should be up and running. Use `phobos ping` to see if it is able to accept new requests.
 
 If you try the `phobos put` command again, it will still not work but for a different reason: `No space left on device`. This error was sent by the daemon because it currently have no medium on which it can write data. Hence, no space left on device.
 
