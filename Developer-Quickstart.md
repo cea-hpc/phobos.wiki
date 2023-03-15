@@ -1,45 +1,61 @@
 # Using Phobos
 
-The basic installation process and usage is described by [README.md](https://github.com/cea-hpc/phobos/blob/master/README.md).
+The basic installation process and usage is described in [[Installing Phobos]].
 
 # Compiling
 
-These instructions describe how to compile Phobos on CentOS 7.
+These instructions describe how to compile Phobos.
 
 ## Dependencies
 
 An always up-to-date dependency list can be retrieved from the [Phobos specfile](https://github.com/cea-hpc/phobos/blob/master/phobos.spec.in).
 
 Build dependencies:
-
-- `postgresql94-devel` (from EPEL or any version compatible with Postgres 9.4)
+- `postgresql94-devel` for CentOS 7 or `postgresql-devel` for CentOS 8 (from EPEL or any version compatible with Postgres 9.4)
 - `glib2-devel >= 2.28`
-- `python-devel`
+- `python3-devel` for CentOS 7 or `python36-devel` for CentOS 8 
 - `jansson-devel >= 2.5`
 - `libini_config-devel`
 - `openssl-devel`
 - `libattr-devel`
 - `sg3_utils-devel`
 - `protobuf-c-devel`
+- `systemd`
+- `autoconf`
+- `automake`
+- `libtool`
+- `make`
 
-Runtime (and test) dependencies:
+Runtime dependencies:
 
-- `postgresql94-server` (from EPEL or any version compatible with Postgres 9.4), although Postgres does not have to run on the same node as phobos.
-- `postgresql94-contrib`
-- `postgresql94-libs`
+- `postgresql94-server` for CentOS 7 or `postgresql-server` for CentOS 8 (from EPEL or any version compatible with Postgres 9.4), although Postgres does not have to run on the same node as phobos.
+- `postgresql94-contrib` for CentOS 7 or `postgresql-contrib` for CentOS 8
 - `glib2 >= 2.28`
 - `jansson`
 - `libini_config`
 - `openssl`
 - `attr`
 - `libattr`
-- `python`
-- `python-argparse`
-- `python-yaml`
-- `clustershell`
-- `python-psycopg2`
+- `python3` for CentOS 7 or `python36` for CentOS 8
+- `python-argparse` if you are on CentOS 7, not needed for CentOS 8
+- `python3-PyYAML` for CentOS 7 or `python36-PyYAML` for CentOS 8
+- `python3-clustershell` for CentOS 7 or `python36-clustershell` for CentOS 8
+- `python3-psycopg2` for CentOS 7 or `python36-psycopg2` for CentOS 8
+- `python3-tabulate` for CentOS 7 or `python36-tabulate` for CentOS 8
 - `protobuf`
 - `protobuf-c`
+
+Test dependencies:                                                        
+
+- `libcmocka`
+- `libcmocka-devel`
+- `python3-pylint` for CentOS 7 or `python36-pylint` for CentOS 8
+- `git`
+- `bc`
+- `mtx` for tape testing
+- `kernel-devel` for tape testing
+- `mdadm` for tape testing
+- `librados2` for rados testing
 
 ## Compilation
 
@@ -53,10 +69,12 @@ $ make
 
 ## Setting up the database
 
-By default, Phobos tests expect to have a PostgreSQL database configured with a database named `phobos`, a user named `phobos` with `phobos` as a password. This configuration can be manually done or automatically done by invoking the following line (after the project has been successfully compiled):
+Phobos tests use a PostgreSQL database configured with a name defined in the `tests/phobos.conf` file (currently, `phobos_test`), a user named `phobos` with `phobos` as a password. This configuration can be manually done or automatically done by invoking the following line (after the project has been successfully compiled):
 
 ```bash
-$ sudo -u postgres ./scripts/phobos_db_local setup_db -p phobos
+$ phobos_conf=tests/phobos.conf                                                   
+$ test_db="$(grep "dbname" "$phobos_conf" | awk -F 'dbname=' '{print $2}' | cut -d ' ' -f1)"
+$ sudo -u postgres ./scripts/phobos_db_local setup_db -s -d "$test_db" -p phobos
 ```
 
 Depending on your umask, you may have to make some files readable and executable for the `postgres` user first:
@@ -78,7 +96,30 @@ chmod a+rx ./scripts/phobos_db{,_local}
 $ make check
 ```
 
-## Setting up a Virtual Tape Library (VTL)
+By default, only tests that use directories will be done.
+To execute tests with the rados pools.
+To execute tests with the tapes, you must either have a tape library available on your test node, or setup a virtual tape library, as explained below.
+
+### Setting up Ceph
+
+If you have all the Ceph related packages installed, you can use the provided script to properly setup Ceph and RADOS for the tests:
+```
+$ sudo ci/setup_ceph.sh
+```
+
+Then, to execute the tests, you must first recompile the project and add `--enable-rados` to the `./configure` call, as such:
+```bash
+$ ./autogen.sh
+$ ./configure --enable-rados
+$ make
+```
+
+Then, you can run the tests, including those specific for RADOS:
+```bash
+$ make check
+```
+
+### Setting up a Virtual Tape Library (VTL)
 
 To test all the tape, LTFS and SCSI related code, Phobos needs to have access to a tape library. By default, it will look for the `/dev/changer` device to gain access to a tape library (can be changed in configuration).
 
