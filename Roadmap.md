@@ -2,8 +2,11 @@ This page recapitulates our plan for the future of Phobos, in order of implement
 
 | Project  | Description  | Status  |
 |---|---|---|
+
 | Device fair share  | implement a mechanism for equal partitioning of requests between devices  |  ongoing |
+
 | early locate with compatibility check  |  check at locate if a host has compatible devices for the media the object is on |  done |
+
 | deprecated stats  | retrieve information about the number of deprecated objects on a medium  | ongoing  |
 | extent migration  | migrate extents from one medium to another  | ongoing  |
 | repack/cleanup  | complete deletion of an object and its extent from the system and media  | ongoing  |
