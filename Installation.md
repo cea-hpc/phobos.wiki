@@ -31,9 +31,12 @@ To do this, check the [[Developer Quickstart]] to know the dependencies to retri
 
 However, Phobos has only been tested and used for the CentOS 7 and 8 distributions, so you may have to modify the configuration and packages.
 
-# Database setup (on RHEL7/CentOS7)
+# Database setup
 
 As part of its internal functioning, Phobos uses a PostgreSQL database, specifically a version >= 9.4.
+
+## On RHEL7/CentOS7
+
 To install it, from EPEL or any version compatible with Postgres 9.4):
 ```
 yum install postgresql94-server postgresql94-contrib
@@ -59,6 +62,37 @@ Start the database server:
 systemctl start postgresql-9.4.service
 ```
 
+## On RHEL8/CentOS8
+
+For this distribution, the name of the PostgreSQL packages are different, you must install the following:
+```
+yum install postgresql-server postgresql-contrib
+```
+
+Then, you must initialize the postgresql directories:
+```
+postgresql-setup --initdb --unit postgresql 
+```
+
+Move the created configuration file to the PostgreSQL directory in `/var/lib`:
+```
+mv /tmp/pg_hba.conf /var/lib/pgsql/data/    
+```                                
+
+Modify the library configuration of your system to include PostgreSQL:
+```
+echo "/usr/lib64" > /etc/ld.so.conf.d/postgresql-pgdg-libs.conf             
+echo "LD_LIBRARY_PATH=/usr/lib64:$LD_LIBRARY_PATH" > /etc/profile           
+ldconfig -v          
+```                                                       
+
+Start the database server:
+```
+systemctl start postgresql
+```
+
+## After PostgreSQL is started
+
 Finally, you must create a Phobos database and tables as postgres user (the password for SQL phobos user will be prompted for unless provided with -p):
 ```
 sudo -u postgres phobos_db setup_db -s 
@@ -70,5 +104,3 @@ sudo -u postgres phobos_db setup_db -s -d "<other database name>"
 ```
 
 When all of this is done, you are ready to use Phobos !
-
-# Database setup (on RHEL8/CentOS8) -> TODO
