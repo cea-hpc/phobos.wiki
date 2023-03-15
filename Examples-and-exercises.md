@@ -15,7 +15,7 @@ Before we can use Phobos, we need to setup the database. Phobos provides a tool 
 sudo -u postgres phobos_db setup_db
 ```
 
-You will be asked to input a password for the database access. This password should match the one in the configuration `/etc/phobos.conf`. The option `connect_string` contains the information necessary for the connection to the PostgreSQL database. Make sure that the password matches as well as the host which should be *localhost* for this tutorial.\\
+You will be asked to input a password for the database access. This password should match the one in the configuration `/etc/phobos.conf`. The option `connect_string` contains the information necessary for the connection to the PostgreSQL database. Make sure that the password matches as well as the host which should be *localhost* for this tutorial.
 
 Once the database is setup, we can initialize the tables:
 
@@ -86,15 +86,13 @@ We will now do the same thing but on tape. At this point, you should have Phobos
 ## Inspecting the state of the database
 
 - Connect to the Phobos database: `psql phobos phobos`.
-- List all the tables: `\dt`.
+- List all the tables: `\d`.
 - Which table contains the path to the data of an object on the medium?
 - How does Phobos know where an object should be accessed?
 - What is the use of the `lock` table?
 - What devices are stored in the database?
 - What media are stored in the database?
 - List which `phobos` command lists the content of each table.
-
-END OF TUTO
 
 If you try now, you will see that it fails because it cannot contact `phobosd`:
 ```
@@ -119,9 +117,9 @@ phobos dir add /tmp/archive
 ```
 
 Once added, we can see the information inside the database:
-% TODO add output of dir list
 ```
 phobos dir list -o all
+/tmp/archive
 ```
 
 Once in the database, we need to format the directory and unlock it:
@@ -143,18 +141,19 @@ We can also see our first object in the database:
 phobos object list -o all
 ```
 
-# Advanced commands}
+# Advanced commands
 
-% phobos dir/tape --tags add/update
 ## Labelling media
-Using */etc/phobos-2-1.conf* %database empty
+
+Using */etc/phobos-2-1.conf*:
 - Create then add to the database a set of 10 directories such as:
-- they are named *tuto\{1..10\*};
-- the first two get the tag *cache*;
-- the last five get the tag *archive*;
-- the last two also get the tag *read-only*.
-- Format all the directories and unlock only the directories 1, 3 and 7.
-- Try to launch the following commands, and tell why some of them fail.
+  - they are named *tuto\{1..10\*};
+  - the first two get the tag *cache*;
+  - the last five get the tag *archive*;
+  - the last two also get the tag *read-only*.
+  - Format all the directories and unlock only the directories 1, 3 and 7.
+  - Try to launch the following commands, and tell why some of them fail.
+
 ```
 phobos put /etc/hosts tuto1
 phobos put --tags cache /etc/hosts tuto2
@@ -165,47 +164,48 @@ phobos put --tags archive,read-only /etc/hosts tuto5
 - After unlocking the directory 9, does the fifth command succeed?
 
 ## Updating labels
-Using */etc/phobos-2-2.conf* %database filled
+
+Using */etc/phobos-2-2.conf*
 - List the available tapes.
 - Update the tapes tags such as:
-- tag *old-gen* on *LTO7* tapes;
-- tag *to-format* on tapes tagged as *corrupted*.
-- Check the tags update succeed.
+  - tag *old-gen* on *LTO7* tapes;
+  - tag *to-format* on tapes tagged as *corrupted*.
+  - Check the tags update succeed.
 
-% phobos xxxx set-access
 ## Updating access
-Using */etc/phobos-2-3.conf* %database filled
+
+Using */etc/phobos-2-3.conf*
 - Modify the directory accesses such as:
-- we can write on the directory tagged *fast*;
-- we can retrieve the object *tuto1*;
-- we can delete the object *tuto2*.
+  - we can write on the directory tagged *fast*;
+  - we can retrieve the object *tuto1*;
+  - we can delete the object *tuto2*.
 - Remove all the accesses of all directories.
 
-% phobos xxxx locate
 ## Locating resources
-Using */etc/phobos-2-4.conf* %database filled
+
+Using */etc/phobos-2-4.conf*
 - List the available tapes and directories.
 - For each of them, launch a *locate* command and tell why the command gives you this result.
 - What will happen if a *get* command target an object located on the *xxxx* tape?
 
-% phobos locate
 ## Locating objets
-Using */etc/phobos-2-4.conf* %database filled
+
+Using */etc/phobos-2-4.conf*
 - List the objects.
 - For each of them, launch a *locate* command and tell why the command gives you this result.
 - What will happen if a *get* command target the object *on-distant-dir*? The object *on-both-tapes*?
 
-% phobos put --overwrite
 ## Updating an object
-Using */etc/phobos-2-5.conf* %database filled
+
+Using */etc/phobos-2-5.conf*
 - List the objects.
 - Update the object *to-update* by pushing the file */etc/hosts*.
 - List the deprecated versions using the option *--deprecated* to check if the overwritten version still exists.
 - Retrieve the version 1 of the object *to-update*.
 
-% phobos del/undel
 ## Adding and deleting objets
-Using */etc/phobos-2-6.conf* %database empty
+
+Using */etc/phobos-2-6.conf*
 - Create and add one directory to the Phobos system. Format and unlock it.
 - Add an objet to the system.
 - Delete it using the *del* command.
@@ -214,7 +214,8 @@ Using */etc/phobos-2-6.conf* %database empty
 - Check the object is alive using the *list* command.
 
 ## Managing objects
-Using */etc/phobos-2-6.conf* %database filled
+
+Using */etc/phobos-2-6.conf*
 - List the objects.
 - Delete the object *to-remove*.
 - List the deleted/deprecated objects.
@@ -223,9 +224,9 @@ Using */etc/phobos-2-6.conf* %database filled
 % removed3 doit générer une erreur, car existant déjà
 - Retrieve the contents of *removed3* and insert it back in the system.
 
-% alias dans phobos
 ## Managing aliases
-Using */etc/phobos-2-7.conf* %database filled
+
+Using */etc/phobos-2-7.conf*
 - Before launching *phobosd*, open the configuration file and look at the definition of the default alias.
 - Define two new aliases:
 - *fast-archive* -- 1 replica, using *fast* tagged tapes;
