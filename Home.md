@@ -21,7 +21,7 @@ Phobos is distributed under the GNU LGPL Licence.
  - Check the [store commands](Store-commands) and the [admin commands](Admin-commands)
  - For a more [advanced usage](Advanced-usage) of Phobos, including commands, concepts or configuration
  - If you have questions and need answers, check the [[Troubleshoot]]
- - To get familiarized with Phobos and exercise yourself, check the [[Examples-and-exercises]]
+ - To get familiarized with Phobos and exercise yourself, check the [[Examples and exercises]]
  - If you are a developer and want to start contributing to Phobos, see the [[Developer Quickstart]]
  - For more information about where Phobos can be used and with which front-end, check the [[Front-ends]]
  - Finally, check the [[Roadmap]] section for information about our next development plans, but also, if you want to understand some of our design choices and plans, check the [`doc`](https://github.com/cea-hpc/phobos/tree/master/doc) directory in the source tree, which contains various documentation on the configuration format and design.
