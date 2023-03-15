@@ -1,6 +1,6 @@
 In this section we will describe common questions and issues, and how to resolve them.
 
-### `failed: relation "media" does not exist` when attempting to use Phobos
+## `failed: relation "media" does not exist` when attempting to use Phobos
 
 The problem is that the database and tables where not properly set, use the following command to do so:
 ```
@@ -8,14 +8,14 @@ sudo -u postgres scripts/phobos_db_local setup_db -s -d <database name> -p phobo
 ```
 This will use the script provided by Phobos (in `scripts/phobos_db_local`) to setup the DB. It needs to be run as the `postgres` user because only it can create databases. You then ask the script to setup the database with the name you provided (for instance, `phobos_test` for our own testing) and create the user `phobos` to access it.
 
-### `Cannot contact 'phobosd': will abort: Transport endpoint is not connected` when trying to put or get objects
+## `Cannot contact 'phobosd': will abort: Transport endpoint is not connected` when trying to put or get objects
 
 The phobosd hasn't been started, use the following command:
 ```
 systemctl start phobosd
 ```
 
-### `Cannot PUT '<file>' to objid(s) '<oid>' (No space left on device)` when trying to put an object
+## `Cannot PUT '<file>' to objid(s) '<oid>' (No space left on device)` when trying to put an object
 
 This issue can stem from multiple sources, but the main ones are that the medium you are trying to put the object on wasn't unlocked and/or formatted, or that you didn't specify the family to use. Check the below points in order and try putting data after each to see if your issue is solved.
 
@@ -39,4 +39,4 @@ phobos put --family dir <file name> <object id>
 - At this point, try again your put command. If it still fails, then it most likely is that your media do not have enough space left. To know this, check the `stats.logc_spc_used` and `stats.phys_spc_free` columns of the `list` command for the medium type you want to use, and compare them to the size of the data you want to put.
 To rectify this, either add more media of that type, or try using another type.
 
-###
+##
