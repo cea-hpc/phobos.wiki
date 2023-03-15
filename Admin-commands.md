@@ -1,4 +1,4 @@
-Phobos provide both an Application Programming Interface and a Command Line Interface for users. Within them, commands and functions are separated between store commands and admin commands.
+Phobos provides both an Application Programming Interface and a Command Line Interface for users. Within them, commands and functions are separated between store commands and admin commands.
 
 In this page, we will detail the admin commands, which are mainly wrappers around the API functions, and pointers to the [API](https://github.com/cea-hpc/phobos/tree/master/src/include/phobos_admin.h) will be given when their CLI counterpart are evoked. However, we will we will not detail the API functions here.
 
