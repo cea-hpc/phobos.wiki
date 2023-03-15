@@ -20,7 +20,7 @@ Phobos is distributed under the GNU LGPL Licence.
  - Understand the Phobos' [configuration](Configure-Phobos)
  - Check the [store commands](Store-commands) and the [admin commands](Admin-commands)
  - For a more [advanced usage](Advanced-usage) of Phobos, including commands, concepts or configuration
- - If you have questions and need answers, check the [[Q&A]]
+ - If you have questions and need answers, check the [[Troubleshoot]]
  - To get familiarized with Phobos and exercise yourself, check the [[Examples-and-exercises]]
  - If you are a developer and want to start contributing to Phobos, see the [[Developer Quickstart]]
  - For more information about where Phobos can be used and with which front-end, check the [[Front-ends]]
