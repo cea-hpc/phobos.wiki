@@ -1,6 +1,6 @@
 In this section we will describe common questions and issues, and how to resolve them.
 
-## `failed: relation "media" does not exist` when attempting to use Phobos
+## `Connection to database failed: FATAL: database "phobos" does not exist` or `failed: relation "media" does not exist` when attempting to use Phobos
 
 The problem is that the database and tables where not properly set, use the following command to do so:
 ```
