@@ -3,6 +3,9 @@ Phobos
 
 Phobos, standing for Parallel Heterogeneous OBject Store, is a tool designed to manage large volumes of data for various kinds of storage technologies from SSD to tapes. Phobos can efficiently handle very large datasets on inexpensive media without sacrificing scalability, performance, or fault-tolerance requirements.
 
+![image](https://user-images.githubusercontent.com/81617608/225572660-01bd5300-c0d1-41bb-a767-582c0575fa4f.png)
+
+
 Phobos is designed to allow the easy integration of new modules for layouts such as mirroring and erasure coding or I/O adapters.
 
 Phobos is distributed under the GNU LGPL Licence.
