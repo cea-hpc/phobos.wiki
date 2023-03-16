@@ -8,7 +8,7 @@ To get information about all the available functions, check the dedicated header
 # Command Line Interface
 
 The other main way to use Phobos is the CLI it provides.
-All the commands are explained in [[Store commands] and [[Admin commands]], and you check the helper of each command with `phobos <command> --help`.
+All the commands are explained in [[Store commands]] and [[Admin commands]], and you can check the helper of each command with `phobos <command> --help`.
 
 # Lustre using a copytool
 
