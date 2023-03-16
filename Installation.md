@@ -80,7 +80,7 @@ systemctl start postgresql
 
 ### Other platforms
 
-For other platforms, check the PostgreSQL [website](https://www.postgresql.org/).
+For other platforms, check the PostgreSQL [website](https://www.postgresql.org/) to know how to install the database and start it.
 
 # Phobos installation
 
@@ -101,9 +101,7 @@ To do this, check the [[Developer Quickstart]] to know the dependencies to retri
 
 However, Phobos has only been tested and used for the CentOS 7 and 8 distributions, so you may have to modify the configuration and packages.
 
-
-
-## After PostgreSQL is started
+# Initialization
 
 Finally, you must create a Phobos database and tables as postgres user (the password for SQL phobos user will be prompted for unless provided with -p):
 ```
