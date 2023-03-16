@@ -103,4 +103,4 @@ By default, the created database will have the name `phobos`. To change this, us
 sudo -u postgres phobos_db setup_db -s -d "<other database name>"
 ```
 
-When all of this is done, you are ready to use Phobos !
+When all of this is done, you are ready to [use Phobos](First-Steps) !
