@@ -1,4 +1,6 @@
-# Requirements for tape access
+# Prerequisites
+
+## Requirements for tape access
 
 To access tapes, Phobos uses the Linear Tape File System tool, especially version >= 2.4.
 
@@ -12,30 +14,11 @@ Finally, if you are on CentOS 8, you can check the Ocean repository to download 
 
 Note: since LTFS 2.4, `lin_tape` driver is no longer needed to access tapes. LTFS now uses the standard linux tape driver (st).
 
-# Phobos installation
-
-To install Phobos and its requirements, there are two ways, depending on the platform.
-
-## CentOS 8
-
-Using the Ocean repository mentioned above ([https://ocean.eupex.eu/](https://ocean.eupex.eu/)), you can download the Phobos RPM, then your package manager of choice.
-For instance, with `yum`:
-```
-yum localinstall phobos-*
-```
-
-## Other platforms
-
-For other platforms, you will have to compile the sources.
-To do this, check the [[Developer Quickstart]] to know the dependencies to retrieve and commands to execute.
-
-However, Phobos has only been tested and used for the CentOS 7 and 8 distributions, so you may have to modify the configuration and packages.
-
-# Database setup
+## Database setup
 
 As part of its internal functioning, Phobos uses a PostgreSQL database, specifically a version >= 9.4.
 
-## On RHEL7/CentOS7
+### On RHEL7/CentOS7
 
 To install it, from EPEL or any version compatible with Postgres 9.4):
 ```
@@ -62,7 +45,7 @@ Start the database server:
 systemctl start postgresql-9.4.service
 ```
 
-## On RHEL8/CentOS8
+### On RHEL8/CentOS8
 
 For this distribution, the name of the PostgreSQL packages are different, you must install the following:
 ```
@@ -90,6 +73,31 @@ Start the database server:
 ```
 systemctl start postgresql
 ```
+
+### Other platforms
+
+For other platforms, check the PostgreSQL [website](https://www.postgresql.org/).
+
+# Phobos installation
+
+To install Phobos and its requirements, there are two ways, depending on the platform.
+
+## CentOS 8
+
+Using the Ocean repository mentioned above ([https://ocean.eupex.eu/](https://ocean.eupex.eu/)), you can download the Phobos RPM, then your package manager of choice.
+For instance, with `yum`:
+```
+yum localinstall phobos-*
+```
+
+## Other platforms
+
+For other platforms, you will have to compile the sources.
+To do this, check the [[Developer Quickstart]] to know the dependencies to retrieve and commands to execute.
+
+However, Phobos has only been tested and used for the CentOS 7 and 8 distributions, so you may have to modify the configuration and packages.
+
+
 
 ## After PostgreSQL is started
 
