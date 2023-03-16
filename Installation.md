@@ -4,15 +4,19 @@
 
 To access tapes, Phobos uses the Linear Tape File System tool, especially version >= 2.4.
 
+Note: since LTFS 2.4, `lin_tape` driver is no longer needed to access tapes. LTFS now uses the standard linux tape driver (st).
+
+### On RHEL8/CentOS8
+
+You can check the Ocean repository to download the RPM: [`https://ocean.eupex.eu/`](https://ocean.eupex.eu/)
+
 LTFS RPM can be found on IBM Fix Central: [ltfs 2.4](https://www-945.ibm.com/support/fixcentral/swg/selectFixes?parent=Tape%20drivers%20and%20software&product=ibm/Storage_Tape/Long+Term+File+System+LTFS&release=2.4&platform=Linux&function=all)
+
+### From sources
 
 You can also retrieve its sources on Github: https://github.com/LinearTapeFileSystem/ltfs
 
 If you want to build RPMs from these sources, you can find packaging resources (i.e. spec file) for LTFS here: https://github.com/piste2750/rpm-ltfs
-
-Finally, if you are on CentOS 8, you can check the Ocean repository to download the RPM: [`https://ocean.eupex.eu/`](https://ocean.eupex.eu/)
-
-Note: since LTFS 2.4, `lin_tape` driver is no longer needed to access tapes. LTFS now uses the standard linux tape driver (st).
 
 ## Database setup
 
