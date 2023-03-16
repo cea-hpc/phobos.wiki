@@ -1,5 +1,15 @@
 This page describes the different front-ends that exist which use Phobos as a storage back-end.
 
+# Application Programming Interface
+
+One of the two main ways to use Phobos is the API.
+To get information about all the available functions, check the dedicated header files of [store](https://github.com/cea-hpc/phobos/tree/master/src/include/phobos_store.h) and [admin](https://github.com/cea-hpc/phobos/tree/master/src/include/phobos_admin.h) for extensive documentation.
+
+# Command Line Interface
+
+The other main way to use Phobos is the CLI it provides.
+All the commands are explained in [[Store commands] and [[Admin commands]], and you check the helper of each command with `phobos <command> --help`.
+
 # Lustre using a copytool
 
 This project is a Lustre copytool that will transmit HSM requests to Phobos.
