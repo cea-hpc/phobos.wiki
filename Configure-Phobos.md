@@ -1,7 +1,7 @@
 To configure Phobos, you can use the configuration file provided, which is by default located at `/etc/phobos.conf`.
 This file is used both by the client when doing operations, and by the daemon to change its behavior.
 
-We will in this page detail some values of that configuration and their purpose, but not every one of them, so we invite you to check the template file [`doc/cfg/template.conf`](https://github.com/cea-hpc/phobos/tree/master/doc/cfg/template.conf) to know about all the parameters possible and what they correspond to.
+We will in this page detail some values of that configuration and their purpose, but not every one of them, so we invite you to check the template file [`doc/cfg/template.conf`](https://github.com/cea-hpc/phobos/tree/master/doc/cfg/template.conf) to know about all available parameters and what they correspond to.
 
 # File organization
 
