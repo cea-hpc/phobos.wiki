@@ -8,7 +8,7 @@ You can also retrieve its sources on Github: https://github.com/LinearTapeFileSy
 
 If you want to build RPMs from these sources, you can find packaging resources (i.e. spec file) for LTFS here: https://github.com/piste2750/rpm-ltfs
 
-Finally, if you are on CentOS 8, you can check the Ocean repository to download the RPM: `[https://ocean.eupex.eu/](https://ocean.eupex.eu/)`
+Finally, if you are on CentOS 8, you can check the Ocean repository to download the RPM: [`https://ocean.eupex.eu/`](https://ocean.eupex.eu/)
 
 Note: since LTFS 2.4, `lin_tape` driver is no longer needed to access tapes. LTFS now uses the standard linux tape driver (st).
 
