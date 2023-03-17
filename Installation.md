@@ -22,33 +22,6 @@ If you want to build RPMs from these sources, you can find packaging resources (
 
 As part of its internal functioning, Phobos uses a PostgreSQL database, specifically a version >= 9.4.
 
-### On RHEL7/CentOS7
-
-To install it, from EPEL or any version compatible with Postgres 9.4):
-```
-yum install postgresql94-server postgresql94-contrib
-```
-
-Then, you must initialize the postgresql directories:
-```
-/usr/pgsql-9.4/bin/postgresql94-setup initdb
-```
-
-Edit the file `/var/lib/pgsql/9.4/data/pg_hba.conf` to authorize access from Phobos host (localhost in this example):
-```
-# "local" is for Unix domain socket connections only
-local   all             all                                     trust
-# IPv4 local connections:
-host    all             all             127.0.0.1/32            md5
-# IPv6 local connections:
-host    all             all             ::1/128                 md5
-```
-
-Start the database server:
-```
-systemctl start postgresql-9.4.service
-```
-
 ### On RHEL8/CentOS8
 
 For this distribution, the name of the PostgreSQL packages are different, you must install the following:
