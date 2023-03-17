@@ -8,7 +8,7 @@ Note: since LTFS 2.4, `lin_tape` driver is no longer needed to access tapes. LTF
 
 ### On RHEL8/CentOS8
 
-You can check the Ocean repository to download the RPM: [`https://ocean.eupex.eu/`](https://ocean.eupex.eu/)
+You can check the Ocean repository to download the RPM: [`https://ocean.eupex.eu`](https://ocean.eupex.eu)
 
 LTFS RPM can be found on IBM Fix Central: [ltfs 2.4](https://www-945.ibm.com/support/fixcentral/swg/selectFixes?parent=Tape%20drivers%20and%20software&product=ibm/Storage_Tape/Long+Term+File+System+LTFS&release=2.4&platform=Linux&function=all)
 
@@ -61,7 +61,7 @@ To install Phobos and its requirements, there are two ways, depending on the pla
 
 ## CentOS 8
 
-Using the Ocean repository mentioned above ([https://ocean.eupex.eu/](https://ocean.eupex.eu/)), you can download the Phobos RPM, then your package manager of choice.
+Using the Ocean repository mentioned above ([`https://ocean.eupex.eu`](https://ocean.eupex.eu)), you can download the Phobos RPM, then your package manager of choice.
 For instance, with `yum`:
 ```
 yum localinstall phobos-*
